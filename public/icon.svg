@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="bgGlow" cx="50%" cy="42%" r="62%">
+      <stop offset="0%" stop-color="#1E181B" />
+      <stop offset="65%" stop-color="#0F0F15" />
+      <stop offset="100%" stop-color="#0B0B0E" />
+    </radialGradient>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E7CA7E" />
+      <stop offset="50%" stop-color="#C9A24D" />
+      <stop offset="100%" stop-color="#8C6B29" />
+    </linearGradient>
+    <linearGradient id="crimsonGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#EF323F" />
+      <stop offset="100%" stop-color="#A6141E" />
+    </linearGradient>
+  </defs>
+
+  <rect width="512" height="512" rx="96" fill="url(#bgGlow)" />
+  <rect x="20" y="20" width="472" height="472" rx="80" fill="none" stroke="url(#goldGrad)" stroke-opacity="0.32" stroke-width="3" />
+
+  <!-- Outer Sacred Timeline Orbital Ring -->
+  <circle cx="256" cy="256" r="176" fill="none" stroke="url(#goldGrad)" stroke-width="5" stroke-opacity="0.88" />
+  <circle cx="256" cy="256" r="154" fill="none" stroke="#F4EFE6" stroke-width="1.5" stroke-opacity="0.22" stroke-dasharray="6 10" />
+
+  <!-- Six Phase Ticks -->
+  <g stroke="url(#goldGrad)" stroke-width="4" stroke-linecap="round">
+    <line x1="256" y1="62" x2="256" y2="82" />
+    <line x1="424" y1="159" x2="407" y2="169" />
+    <line x1="424" y1="353" x2="407" y2="343" />
+    <line x1="256" y1="450" x2="256" y2="430" />
+    <line x1="88" y1="353" x2="105" y2="343" />
+    <line x1="88" y1="159" x2="105" y2="169" />
+  </g>
+
+  <!-- Crimson Archival Shield Diamond -->
+  <polygon points="256,118 378,256 256,394 134,256" fill="url(#crimsonGrad)" fill-opacity="0.18" stroke="url(#crimsonGrad)" stroke-width="4" />
+
+  <!-- Stylized Archival 'M' Chronicle Monogram -->
+  <path
+    d="M156 332 L156 180 L196 180 L256 270 L316 180 L356 180 L356 332 L320 332 L320 236 L265 316 L247 316 L192 236 L192 332 Z"
+    fill="#F4EFE6"
+  />
+  <!-- Center Crimson Timeline Accent Bar -->
+  <rect x="196" y="352" width="120" height="8" rx="4" fill="url(#crimsonGrad)" />
+  <circle cx="256" cy="144" r="7" fill="url(#goldGrad)" />
+</svg>

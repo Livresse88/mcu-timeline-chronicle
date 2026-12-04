@@ -1,11 +1,37 @@
-<div align="center">
+# 漫威影视宇宙时间线与英雄编年史（MCU Timeline & Hero Chronicle）
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+> 一个纯前端、零后端依赖、支持离线安装（PWA）的漫威影视宇宙（MCU）全景编年档案、个人观影打卡工具与英雄编年史高清海报生成器。
 
-  <h1>Built with AI Studio</h2>
+## 核心功能
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+- **第一至六阶段全景时间线**：完整收录 38 部官方院线电影与 11 部漫威剧集（共 49 部作品），支持在**剧情编年顺序**与**真实发行上映顺序**之间一键切换，并按媒介、传奇、阶段、出场英雄与关键词精准检索。
+- **个人观影打卡与 6 条主题补番路线**：支持「已看 / 想看」状态记录、总进度与参考观影时长统计、自动定位路线中「下一部待看」作品，以及本地 JSON 一键备份与恢复。
+- **阶段快速跳转与双视图浏览**：支持**编年长轴**与**紧凑海报墙**自由切换，配备第 1–6 阶段吸顶快速定位条。
+- **38 位全阶段英雄成长图谱**：涵盖起源至巅峰成长曲线、跨作品关系星图、可按需展开的「漫影设定对比」专栏、饰演演员漫威之外经典代表作，以及支持影迷自定义微调的六维参考雷达图。
+- **高清英雄编年史海报工作室**：纯本地 2x 高清 Canvas 渲染导出（长海报 / 竖卡 / 方图，4 套馆藏配色），可直接保存为 PNG 分享。
+- **离线可安装 PWA**：已内置 Web App Manifest、Service Worker 离线缓存与多端高清图标，支持安装到桌面、Android 与 iOS 主屏幕离线使用。
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+## 本地运行与构建
 
-</div>
+```bash
+# 安装依赖
+npm install
+
+# 本地开发预览（默认端口 3000）
+npm run dev
+
+# 生产环境构建（输出至 dist/）
+npm run build
+```
+
+## 免费部署到线上（无需服务器）
+
+本项目为纯静态前端应用，推送到 GitHub 后可零成本部署至 **Cloudflare Pages**、**Vercel** 或 **GitHub Pages**：
+
+- **构建命令（Build command）**：`npm run build`
+- **输出目录（Output directory）**：`dist`
+- **Node.js 版本**：建议 `20` 或以上
+
+## 免责声明
+
+本项目为非官方影迷交流与信息整理开源作品，与 Marvel Studios、Marvel Entertainment 及 The Walt Disney Company 无任何官方关联。所有涉及的作品名称、角色设定与影视资料版权均归原权利人所有，本项目不用于任何商业盈利用途。
