@@ -1,5 +1,14 @@
 import React, { useState } from 'react';
-import { Download, Smartphone, WifiOff, X, Share, PlusSquare, Monitor } from 'lucide-react';
+import {
+  Download,
+  Smartphone,
+  WifiOff,
+  X,
+  Share,
+  PlusSquare,
+  Monitor,
+  Compass,
+} from 'lucide-react';
 import { useOnlineStatus, usePWAInstall } from '../hooks/usePWAInstall';
 
 interface PWAInstallButtonProps {
@@ -11,7 +20,8 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
   variant = 'hero',
   showFallbackInUnsupported = true,
 }) => {
-  const { isInstallable, isInstalled, isIOS, install } = usePWAInstall();
+  const { isInstallable, isInstalled, isIOS, isMacSafari, install } =
+    usePWAInstall();
   const [showGuideModal, setShowGuideModal] = useState(false);
 
   // Automatically suppress when already running as an installed standalone PWA
@@ -69,7 +79,11 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
                   id="pwa-guide-title"
                   className="mt-1 font-editorial text-xl font-semibold text-[#F4EFE6]"
                 >
-                  {isIOS ? '在 iPhone / iPad 安装漫威编年史' : '安装漫威编年史到桌面'}
+                  {isIOS
+                    ? '在 iPhone / iPad 安装漫威编年史'
+                    : isMacSafari
+                    ? '在 Mac Safari 添加到程序坞'
+                    : '手动安装漫威编年史到桌面'}
                 </h3>
               </div>
               <button
@@ -84,7 +98,7 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
 
             <div className="mt-5 space-y-4 text-sm leading-6 text-[#C8C3BA]">
               <p>
-                安装为独立应用后，全部 49 部影剧时间线、38 位英雄图谱与您的本地观影打卡进度均支持断网离线浏览。
+                安装为独立应用后，全部 49 部影剧时间线、38 位英雄图谱与本地观影打卡进度均支持断网离线浏览。
               </p>
 
               {isIOS ? (
@@ -105,20 +119,38 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
                     </span>
                   </li>
                 </ol>
+              ) : isMacSafari ? (
+                <ol className="space-y-3 rounded-sm border border-white/[0.08] bg-[#181822] p-4 text-xs leading-5 text-[#E6E0D6]">
+                  <li className="flex items-start gap-2.5">
+                    <Compass className="mt-0.5 h-4 w-4 shrink-0 text-[#C9A24D]" />
+                    <span>
+                      1. 点击 Mac 屏幕左上角 Safari 菜单栏的
+                      <strong className="text-[#F4EFE6]">「文件（File）」</strong>
+                      （或地址栏右侧「分享」图标）。
+                    </span>
+                  </li>
+                  <li className="flex items-start gap-2.5">
+                    <PlusSquare className="mt-0.5 h-4 w-4 shrink-0 text-[#C9A24D]" />
+                    <span>
+                      2. 选择
+                      <strong className="text-[#F4EFE6]">「添加到程序坞（Add to Dock）」</strong>
+                      即可生成独立桌面应用图标。
+                    </span>
+                  </li>
+                </ol>
               ) : (
                 <ol className="space-y-3 rounded-sm border border-white/[0.08] bg-[#181822] p-4 text-xs leading-5 text-[#E6E0D6]">
                   <li className="flex items-start gap-2.5">
                     <Monitor className="mt-0.5 h-4 w-4 shrink-0 text-[#C9A24D]" />
                     <span>
-                      1. 若您当前处于预览窗口中，请在 Chrome / Edge 独立标签页中打开本应用网址。
+                      1. 请确认未处于<strong className="text-[#F4EFE6]">无痕/隐私模式</strong>，并使用 Chrome 或 Edge 浏览器打开正式 HTTPS 网址。
                     </span>
                   </li>
                   <li className="flex items-start gap-2.5">
                     <Download className="mt-0.5 h-4 w-4 shrink-0 text-[#C9A24D]" />
                     <span>
-                      2. 点击浏览器地址栏右侧的
-                      <strong className="text-[#F4EFE6]">「安装应用」</strong>
-                      图标（或本页的「安装离线应用」按钮）即可添加到桌面。
+                      2. 点击地址栏右侧的<strong className="text-[#F4EFE6]">「安装」</strong>图标，或在浏览器右上角菜单选择
+                      <strong className="text-[#F4EFE6]">「应用 / 投放、保存和分享 → 将此站点作为应用安装」</strong>。
                     </span>
                   </li>
                 </ol>
